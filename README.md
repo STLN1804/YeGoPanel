@@ -89,8 +89,14 @@ dotnet run --project tests -c Release -- --windows
 dotnet publish YeGoPanel.csproj -c Release -r win-x64 --self-contained true -o publish
 ```
 
-## 作者与许可
+## 作者与贡献者
 
-作者为 [STLN1804](https://github.com/STLN1804) 和 Roygqq。项目采用 [MIT 许可证](LICENSE)。
+| [<img src="https://github.com/STLN1804.png?size=128" width="64" alt="STLN1804">](https://github.com/STLN1804) | [<img src="https://github.com/RoyGQQ.png?size=128" width="64" alt="RoyGQQ">](https://github.com/RoyGQQ) |
+| :---: | :---: |
+| [STLN1804](https://github.com/STLN1804) | [RoyGQQ](https://github.com/RoyGQQ) |
+
+## 许可与反馈
+
+项目采用 [MIT 许可证](LICENSE)。
 
 欢迎在 [Issues](https://github.com/STLN1804/YeGoPanel/issues) 报告问题。显示异常时请附上 Windows 版本、显示器分辨率、缩放比例、壁纸显示方式和复现步骤。
