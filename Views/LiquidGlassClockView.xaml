@@ -1,0 +1,117 @@
+<UserControl x:Class="YeGoPanel.Views.LiquidGlassClockView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:YeGoPanel.Controls"
+             IsHitTestVisible="False"
+             FontFamily="{StaticResource FontUI}"
+             TextOptions.TextFormattingMode="Ideal"
+             TextOptions.TextRenderingMode="Grayscale">
+    <UserControl.Resources>
+        <LinearGradientBrush x:Key="DigitGlassTextBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#FFFFFF" Offset="0" />
+            <GradientStop Color="#DCEBFF" Offset="1" />
+        </LinearGradientBrush>
+        <DropShadowEffect x:Key="DigitSoftShadow" BlurRadius="26" ShadowDepth="0" Opacity="0.30" Color="#000000" />
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <controls:LiquidGlassPanel x:Name="DatePill"
+                                   Grid.Row="1"
+                                   HorizontalAlignment="Center"
+                                   Padding="30,10,32,11"
+                                   CornerRadius="38"
+                                   TintColor="#12FFFFFF"
+                                   BezelWidth="22"
+                                   Refraction="0.6"
+                                   Dispersion="0.15"
+                                   SheenStrength="1.1"
+                                   EnableMouseSheen="False"
+                                   Margin="0,0,0,22">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock x:Name="SolarDateText"
+                           Text="2026年12月30日 星期三"
+                           FontFamily="{StaticResource FontDisplay}"
+                           FontSize="31"
+                           FontWeight="Medium"
+                           Foreground="#F4F7FC" />
+                <Ellipse x:Name="LunarDot" Width="7" Height="7" Margin="20,2,20,0" Fill="#7BE5FF" VerticalAlignment="Center" />
+                <TextBlock x:Name="LunarDateText" Text="农历冬月廿二" FontSize="27" Foreground="#BEC7DA" VerticalAlignment="Center" />
+                <TextBlock x:Name="AmPmText" Text="上午" FontSize="25" FontWeight="SemiBold" Foreground="#F4F8FF" Margin="20,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" />
+            </StackPanel>
+        </controls:LiquidGlassPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,4">
+            <controls:LiquidGlassPanel x:Name="HourCard"
+                                       Width="392" Height="336"
+                                       CornerRadius="54" BezelWidth="38" Refraction="0.72" Dispersion="0.18"
+                                       TintColor="#12FFFFFF" SheenStrength="1.18"
+                                       ShadowBlur="56" ShadowDepth="22" ShadowOpacity="0.36"
+                                       EnableMouseSheen="False">
+                <TextBlock x:Name="HourText" Text="09" FontFamily="{StaticResource FontRounded}" FontSize="262" FontWeight="Bold"
+                           Foreground="{StaticResource DigitGlassTextBrush}" Effect="{StaticResource DigitSoftShadow}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </controls:LiquidGlassPanel>
+
+            <Grid Width="86" VerticalAlignment="Center">
+                <StackPanel VerticalAlignment="Center">
+                    <Ellipse x:Name="Colon1Top" Width="20" Height="20" Fill="#7BE5FF" Margin="0,0,0,64" />
+                    <Ellipse x:Name="Colon1Bottom" Width="20" Height="20" Fill="#7BE5FF" />
+                </StackPanel>
+            </Grid>
+
+            <controls:LiquidGlassPanel x:Name="MinuteCard"
+                                       Width="392" Height="336"
+                                       CornerRadius="54" BezelWidth="38" Refraction="0.72" Dispersion="0.18"
+                                       TintColor="#12FFFFFF" SheenStrength="1.18"
+                                       ShadowBlur="56" ShadowDepth="22" ShadowOpacity="0.36"
+                                       EnableMouseSheen="False">
+                <TextBlock x:Name="MinuteText" Text="41" FontFamily="{StaticResource FontRounded}" FontSize="262" FontWeight="Bold"
+                           Foreground="{StaticResource DigitGlassTextBrush}" Effect="{StaticResource DigitSoftShadow}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </controls:LiquidGlassPanel>
+
+            <Grid x:Name="SecondColon" Width="66" VerticalAlignment="Center">
+                <StackPanel VerticalAlignment="Center">
+                    <Ellipse x:Name="Colon2Top" Width="16" Height="16" Fill="#7BE5FF" Margin="0,0,0,50" />
+                    <Ellipse x:Name="Colon2Bottom" Width="16" Height="16" Fill="#7BE5FF" />
+                </StackPanel>
+            </Grid>
+
+            <controls:LiquidGlassPanel x:Name="SecondCard"
+                                       Width="238" Height="336"
+                                       CornerRadius="54" BezelWidth="34" Refraction="0.68" Dispersion="0.18"
+                                       TintColor="#0EFFFFFF" SheenStrength="1.12"
+                                       ShadowBlur="56" ShadowDepth="22" ShadowOpacity="0.32"
+                                       EnableMouseSheen="False">
+                <TextBlock x:Name="SecondText" Text="26" FontFamily="{StaticResource FontRounded}" FontSize="192" FontWeight="Bold"
+                           Foreground="{StaticResource DigitGlassTextBrush}" Effect="{StaticResource DigitSoftShadow}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </controls:LiquidGlassPanel>
+        </StackPanel>
+
+        <StackPanel x:Name="ProgressPanel" Grid.Row="3" HorizontalAlignment="Center" Width="520" Margin="0,24,0,0">
+            <Grid Height="28" Margin="4,0,4,10">
+                <TextBlock Text="今天已过" FontSize="21" FontWeight="Medium" Foreground="#A8B2C8" VerticalAlignment="Center" />
+                <TextBlock x:Name="ProgressPercentText" Text="63%" FontSize="21" FontWeight="SemiBold" Foreground="#F0F4FC" HorizontalAlignment="Right" VerticalAlignment="Center" />
+            </Grid>
+            <Border Height="5" CornerRadius="2.5" Background="#26FFFFFF">
+                <Border x:Name="ProgressFill" HorizontalAlignment="Left" Width="0" CornerRadius="2.5">
+                    <Border.Background>
+                        <LinearGradientBrush x:Name="ProgressBrush" StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#7BE5FF" Offset="0" />
+                            <GradientStop Color="#9F8CFF" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+            </Border>
+        </StackPanel>
+    </Grid>
+</UserControl>

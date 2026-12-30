@@ -1,0 +1,172 @@
+<Window x:Class="YeGoPanel.Views.WidgetWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:YeGoPanel.Controls"
+        Title="YeGoPanel"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Topmost="False"
+        SizeToContent="WidthAndHeight"
+        FontFamily="{StaticResource FontUI}">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+        <DropShadowEffect x:Key="LabelShadow" BlurRadius="12" ShadowDepth="0" Opacity="0.88" Color="Black" />
+        <LinearGradientBrush x:Key="TileGlassBrush" StartPoint="0,0" EndPoint="0.85,1">
+            <GradientStop Color="#30FFFFFF" Offset="0" />
+            <GradientStop Color="#12FFFFFF" Offset="1" />
+        </LinearGradientBrush>
+    </Window.Resources>
+
+    <Grid>
+        <Grid x:Name="Backdrop" IsHitTestVisible="False" />
+
+        <controls:LiquidGlassPanel x:Name="Shell"
+                                   CornerRadius="32"
+                                   BezelWidth="30"
+                                   Refraction="0.66"
+                                   Dispersion="0.16"
+                                   TintColor="#56101C2C"
+                                   SheenStrength="1.15"
+                                   BorderBrush="#28FFFFFF"
+                                   BorderThickness="1"
+                                   EnableMouseSheen="True"
+                                   Margin="20"
+                                   RenderTransformOrigin="0.5,0.5"
+                                   Padding="18,12,18,16"
+                                   MouseLeftButtonDown="Shell_MouseLeftButtonDown">
+
+            <StackPanel>
+                <Grid x:Name="HeaderBar"
+                      Height="24"
+                      Margin="4,0,0,8"
+                      PreviewMouseLeftButtonDown="HeaderBar_PreviewMouseLeftButtonDown">
+                    <TextBlock x:Name="TitleText"
+                               Text="快捷组件"
+                               FontSize="12.5"
+                               FontWeight="Medium"
+                               Foreground="#D8F4F8FF"
+                               VerticalAlignment="Center"
+                               Effect="{StaticResource LabelShadow}" />
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Button x:Name="AddButton"
+                                Style="{StaticResource SmallIconButton}"
+                                Width="24" Height="24"
+                                FontSize="14"
+                                Foreground="#EAF4FF"
+                                Background="#22FFFFFF"
+                                BorderBrush="#32FFFFFF"
+                                Opacity="0.92"
+                                Content="&#xE710;"
+                                ToolTip="添加按钮（应用 / 网页 / 全屏时钟）"
+                                Click="AddButton_Click" />
+                        <Button x:Name="DeleteWidgetButton"
+                                Style="{StaticResource SmallIconButton}"
+                                Width="24" Height="24"
+                                Margin="6,0,0,0"
+                                FontSize="13"
+                                Foreground="#EAF4FF"
+                                Background="#22FFFFFF"
+                                BorderBrush="#32FFFFFF"
+                                Opacity="0.92"
+                                Content="&#xE74D;"
+                                ToolTip="删除此组件"
+                                Click="DeleteWidget_Click" />
+                    </StackPanel>
+                </Grid>
+
+                <ItemsControl x:Name="ButtonList">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel x:Name="ButtonWrap" Orientation="Horizontal" HorizontalAlignment="Center" MaxWidth="408" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Width="96" Height="106"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Cursor="Hand"
+                                    Focusable="False"
+                                    ToolTip="{Binding Tooltip}"
+                                    Click="Tile_Click"
+                                    ContextMenuOpening="Tile_ContextMenuOpening">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="TileBg"
+                                                CornerRadius="20"
+                                                Background="Transparent">
+                                            <StackPanel>
+                                                <Border x:Name="IconTile"
+                                                        Width="64"
+                                                        Height="64"
+                                                        CornerRadius="19"
+                                                        HorizontalAlignment="Center"
+                                                        Background="{StaticResource TileGlassBrush}"
+                                                        BorderBrush="#3AFFFFFF"
+                                                        BorderThickness="1">
+                                                    <Grid>
+                                                        <Border CornerRadius="18"
+                                                                Background="{Binding TileBrush}"
+                                                                Visibility="{Binding HasMonogram, Converter={StaticResource BoolToVis}}" />
+                                                        <TextBlock Text="{Binding Monogram}"
+                                                                   FontSize="27"
+                                                                   FontWeight="SemiBold"
+                                                                   Foreground="White"
+                                                                   HorizontalAlignment="Center"
+                                                                   VerticalAlignment="Center"
+                                                                   Visibility="{Binding HasMonogram, Converter={StaticResource BoolToVis}}" />
+                                                        <Image Source="{Binding Icon}"
+                                                               Margin="{Binding IconMargin}"
+                                                               Stretch="Uniform"
+                                                               RenderOptions.BitmapScalingMode="HighQuality"
+                                                               Visibility="{Binding HasIcon, Converter={StaticResource BoolToVis}}" />
+                                                        <Border CornerRadius="18"
+                                                                Background="#22FFFFFF"
+                                                                Visibility="{Binding IsClock, Converter={StaticResource BoolToVis}}">
+                                                            <Viewbox Width="36" Height="36" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                                <Canvas Width="24" Height="24">
+                                                                    <Ellipse Width="21" Height="21" Canvas.Left="1.5" Canvas.Top="1.5"
+                                                                             Stroke="#F6FAFF" StrokeThickness="2" />
+                                                                    <Path Data="M 12 6 L 12 12 L 16.2 14.2"
+                                                                          Stroke="#F6FAFF" StrokeThickness="2"
+                                                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                                                                </Canvas>
+                                                            </Viewbox>
+                                                        </Border>
+                                                    </Grid>
+                                                </Border>
+                                                <TextBlock Text="{Binding Name}"
+                                                           FontSize="13"
+                                                           Foreground="#F4F7FC"
+                                                           Width="96"
+                                                           Margin="0,7,0,0"
+                                                           TextAlignment="Center"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           Effect="{StaticResource LabelShadow}" />
+                                            </StackPanel>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="TileBg" Property="Background" Value="#14FFFFFF" />
+                                                <Setter TargetName="IconTile" Property="Background" Value="#40FFFFFF" />
+                                            </Trigger>
+                                            <Trigger Property="IsPressed" Value="True">
+                                                <Setter TargetName="IconTile" Property="Opacity" Value="0.82" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </controls:LiquidGlassPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,708 @@
+<UserControl x:Class="YeGoPanel.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:YeGoPanel.Controls"
+             Width="1400" Height="860"
+             FontFamily="{StaticResource FontUI}"
+             TextOptions.TextFormattingMode="Ideal"
+             TextOptions.TextRenderingMode="Grayscale">
+    <UserControl.Resources>
+        <!-- Transparent card button: the content provides the visuals -->
+        <Style x:Key="CardButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter TextElement.FontFamily="{TemplateBinding FontFamily}" TextElement.FontSize="{TemplateBinding FontSize}" TextElement.FontWeight="{TemplateBinding FontWeight}" TextElement.Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Monitor choice chip -->
+        <Style x:Key="ChipButton" TargetType="Button">
+            <Setter Property="Height" Value="44" />
+            <Setter Property="Padding" Value="19,0" />
+            <Setter Property="Margin" Value="0,0,10,10" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="FontFamily" Value="{StaticResource FontUI}" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Foreground" Value="#C8D0E2" />
+            <Setter Property="Background" Value="#10FFFFFF" />
+            <Setter Property="BorderBrush" Value="#22FFFFFF" />
+            <Setter Property="BorderThickness" Value="1.4" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Height="{TemplateBinding Height}"
+                                CornerRadius="22"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter TextElement.FontFamily="{TemplateBinding FontFamily}" TextElement.FontSize="{TemplateBinding FontSize}" TextElement.FontWeight="{TemplateBinding FontWeight}" TextElement.Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SettingsCard" TargetType="Border">
+            <Setter Property="Background" Value="#10FFFFFF" />
+            <Setter Property="BorderBrush" Value="#1EFFFFFF" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="22" />
+            <Setter Property="Padding" Value="6,4" />
+        </Style>
+
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#9AA4BA" />
+            <Setter Property="Margin" Value="4,0,0,8" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <!-- ============================ Main card ============================ -->
+        <controls:LiquidGlassPanel CornerRadius="34"
+                TintColor="#C8121624"
+                BezelWidth="40"
+                Refraction="0.55"
+                Dispersion="0.15"
+                SheenStrength="1.05"
+                EnableMouseSheen="False"
+                ShadowBlur="64"
+                ShadowDepth="24"
+                ShadowOpacity="0.6"
+                BorderBrush="#2AFFFFFF"
+                BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="300" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- ============================ Sidebar ============================ -->
+                <Border Grid.Column="0"
+                        Background="#0BFFFFFF"
+                        CornerRadius="33,0,0,33"
+                        BorderBrush="#12FFFFFF"
+                        BorderThickness="0,0,1,0">
+                    <Grid Margin="26,34,22,26">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Orientation="Horizontal">
+                            <Image Source="pack://application:,,,/Assets/app.png"
+                                   Width="58" Height="58"
+                                   RenderOptions.BitmapScalingMode="HighQuality"
+                                   VerticalAlignment="Center" />
+                            <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="YeGoPanel"
+                                           FontFamily="{StaticResource FontDisplay}"
+                                           FontSize="25"
+                                           FontWeight="SemiBold"
+                                           Foreground="#F6F8FC" />
+                                <TextBlock Text="课堂大屏时钟"
+                                           FontSize="14"
+                                           Foreground="#8C96AD"
+                                           Margin="0,3,0,0" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Margin="0,46,0,0">
+                            <TextBlock Text="设置"
+                                       FontSize="13.5"
+                                       FontWeight="SemiBold"
+                                       Foreground="#6C7690"
+                                       Margin="22,0,0,14" />
+                            <RadioButton x:Name="NavAppearance"
+                                         Style="{StaticResource NavButton}"
+                                         Tag="&#xE790;"
+                                         Content="外观"
+                                         GroupName="SettingsNav"
+                                         Checked="Nav_Checked" />
+                            <RadioButton x:Name="NavShortcuts"
+                                         Style="{StaticResource NavButton}"
+                                         Tag="&#xE71D;"
+                                         Content="快捷入口"
+                                         GroupName="SettingsNav"
+                                         Checked="Nav_Checked" />
+                            <RadioButton x:Name="NavSystem"
+                                         Style="{StaticResource NavButton}"
+                                         Tag="&#xE713;"
+                                         Content="系统"
+                                         GroupName="SettingsNav"
+                                         Checked="Nav_Checked" />
+                            <RadioButton x:Name="NavAbout"
+                                         Style="{StaticResource NavButton}"
+                                         Tag="&#xE946;"
+                                         Content="关于"
+                                         GroupName="SettingsNav"
+                                         Checked="Nav_Checked" />
+                        </StackPanel>
+
+                        <Border Grid.Row="2"
+                                Background="#0AFFFFFF"
+                                BorderBrush="#12FFFFFF"
+                                BorderThickness="1"
+                                CornerRadius="16"
+                                Padding="16,13">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="8" Height="8" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Center" />
+                                    <TextBlock Text="更改会自动保存"
+                                               FontSize="14"
+                                               FontWeight="Medium"
+                                               Foreground="#D5DCEA"
+                                               Margin="9,0,0,0" />
+                                </StackPanel>
+                                <TextBlock Text="版本 1.0.0 · Windows 10 / 11"
+                                           FontSize="12.5"
+                                           Foreground="#6E7890"
+                                           Margin="0,7,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- ============================ Content ============================ -->
+                <Grid Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="50,36,38,8">
+                        <StackPanel>
+                            <TextBlock x:Name="PageTitle"
+                                       Text="外观"
+                                       FontFamily="{StaticResource FontDisplay}"
+                                       FontSize="36"
+                                       FontWeight="SemiBold"
+                                       Foreground="#F7F9FC" />
+                            <TextBlock x:Name="PageSubtitle"
+                                       Text=""
+                                       FontSize="16"
+                                       Foreground="#8E98AF"
+                                       Margin="1,7,0,0" />
+                        </StackPanel>
+                        <Button HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                Style="{StaticResource SmallIconButton}"
+                                Width="46" Height="46"
+                                Content="&#xE711;"
+                                ToolTip="关闭设置 (Esc)"
+                                Click="CloseButton_Click" />
+                    </Grid>
+
+                    <ScrollViewer x:Name="ContentScroller"
+                                  Grid.Row="1"
+                                  Margin="44,12,16,26"
+                                  Padding="8,0,24,8"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  Focusable="False">
+                        <Grid>
+
+                            <!-- ======================= PAGE: APPEARANCE ======================= -->
+                            <StackPanel x:Name="PageAppearance" Visibility="Collapsed">
+                                <TextBlock Style="{StaticResource SectionLabel}" Text="主题" />
+                                <UniformGrid x:Name="ThemeCardsHost" Columns="5" Margin="0,0,0,0" />
+
+                                <TextBlock Style="{StaticResource SectionLabel}" Text="时钟样式" Margin="4,26,0,11" />
+                                <UniformGrid x:Name="StyleCardsHost" Columns="3" Margin="0,0,0,0" />
+
+                                <TextBlock Style="{StaticResource SectionLabel}" Text="时间与显示" Margin="4,24,0,11" />
+                                <Border Style="{StaticResource SettingsCard}">
+                                    <StackPanel>
+                                        <Grid Height="76" Margin="22,0">
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Style="{StaticResource SettingTitle}" Text="开启液态玻璃时钟" />
+                                                <TextBlock Style="{StaticResource SettingDesc}" Text="启用通透液态玻璃字牌时钟，替代待机 / 翻页样式" />
+                                            </StackPanel>
+                                            <CheckBox x:Name="ChkLiquidGlass" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                      Style="{StaticResource ToggleSwitch}" Click="ChkLiquidGlass_Click" />
+                                        </Grid>
+                                        <Grid Height="76" Margin="22,0">
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Style="{StaticResource SettingTitle}" Text="24 小时制" />
+                                                <TextBlock Style="{StaticResource SettingDesc}" Text="关闭后使用 12 小时制，并在时钟中显示上午 / 下午" />
+                                            </StackPanel>
+                                            <CheckBox x:Name="ChkUse24Hour" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                      Style="{StaticResource ToggleSwitch}" Click="ChkUse24Hour_Click" />
+                                        </Grid>
+                                        <Grid Height="76" Margin="22,0">
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Style="{StaticResource SettingTitle}" Text="显示秒" />
+                                                <TextBlock Style="{StaticResource SettingDesc}" Text="在待机时钟中显示秒数，在翻页时钟中显示秒牌" />
+                                            </StackPanel>
+                                            <CheckBox x:Name="ChkShowSeconds" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                      Style="{StaticResource ToggleSwitch}" Click="ChkShowSeconds_Click" />
+                                        </Grid>
+                                        <Grid Height="76" Margin="22,0">
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Style="{StaticResource SettingTitle}" Text="显示农历" />
+                                                <TextBlock Style="{StaticResource SettingDesc}" Text="在公历日期旁显示农历月日，例如“农历冬月廿一”" />
+                                            </StackPanel>
+                                            <CheckBox x:Name="ChkShowLunar" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                      Style="{StaticResource ToggleSwitch}" Click="ChkShowLunar_Click" />
+                                        </Grid>
+                                        <Grid Height="76" Margin="22,0">
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Style="{StaticResource SettingTitle}" Text="显示“今天已过”进度" />
+                                                <TextBlock Style="{StaticResource SettingDesc}" Text="用进度条显示今天已经过去的时间比例" />
+                                            </StackPanel>
+                                            <CheckBox x:Name="ChkShowProgress" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                      Style="{StaticResource ToggleSwitch}" Click="ChkShowProgress_Click" />
+                                        </Grid>
+                                        <Grid Height="76" Margin="22,0">
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Style="{StaticResource SettingTitle}" Text="显示快捷入口栏" />
+                                                <TextBlock Style="{StaticResource SettingDesc}" Text="在时钟下方显示 Dock 栏，一键打开常用应用与网页" />
+                                            </StackPanel>
+                                            <CheckBox x:Name="ChkShowDock" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                      Style="{StaticResource ToggleSwitch}" Click="ChkShowDock_Click" />
+                                        </Grid>
+                                        <Grid Height="76" Margin="22,0">
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Style="{StaticResource SettingTitle}" Text="背景缓慢流动" />
+                                                <TextBlock Style="{StaticResource SettingDesc}" Text="让背景光晕缓慢漂移。关闭后背景保持静止，可减少 GPU 占用" />
+                                            </StackPanel>
+                                            <CheckBox x:Name="ChkAmbient" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                      Style="{StaticResource ToggleSwitch}" Click="ChkAmbient_Click" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <TextBlock Text="快捷键：S 设置 · L 纯净模式 · 1 待机 · 2 翻页 · 3 液态 · T 切换主题 · F11 窗口 / 全屏"
+                                           FontSize="13.5"
+                                           Foreground="#5F6982"
+                                           Margin="6,16,0,8"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <!-- ======================= PAGE: SHORTCUTS ======================= -->
+                            <StackPanel x:Name="PageShortcuts" Visibility="Collapsed">
+                                <Grid Margin="0,0,8,16">
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock x:Name="ShortcutCountText"
+                                                   Text="已添加 0 / 10 个入口"
+                                                   FontSize="19"
+                                                   FontWeight="Medium"
+                                                   Foreground="#E8ECF5" />
+                                        <TextBlock Text="显示在时钟下方的 Dock 栏中，点击即可打开应用或网页。"
+                                                   FontSize="14.5"
+                                                   Foreground="#7F89A1"
+                                                   Margin="0,4,0,0" />
+                                    </StackPanel>
+                                    <Button x:Name="AddShortcutButton"
+                                            HorizontalAlignment="Right"
+                                            VerticalAlignment="Center"
+                                            Style="{StaticResource AccentButton}"
+                                            Height="46"
+                                            Padding="20,0"
+                                            Click="AddShortcutButton_Click">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="&#xE710;" FontFamily="{StaticResource FontIcons}" FontSize="15" VerticalAlignment="Center" />
+                                            <TextBlock Text="添加入口" FontSize="17" FontWeight="SemiBold" Margin="8,0,0,0" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
+                                </Grid>
+
+                                <Border Style="{StaticResource SettingsCard}" Padding="6,2">
+                                    <StackPanel x:Name="ShortcutListHost" />
+                                </Border>
+
+                                <TextBlock x:Name="ShortcutLimitHint"
+                                           FontSize="13.5"
+                                           Foreground="#667089"
+                                           Margin="6,14,0,8"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <!-- ======================= PAGE: SYSTEM ======================= -->
+                            <StackPanel x:Name="PageSystem" Visibility="Collapsed">
+                                <TextBlock Style="{StaticResource SectionLabel}" Text="纯净模式与电源" />
+                                <Border Style="{StaticResource SettingsCard}">
+                                    <StackPanel>
+                                        <Grid Height="80" Margin="22,0">
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Style="{StaticResource SettingTitle}" Text="纯净模式置顶" />
+                                                <TextBlock Style="{StaticResource SettingDesc}" Text="进入纯净模式时，让时钟始终显示在所有窗口的最前方" />
+                                            </StackPanel>
+                                            <CheckBox x:Name="ChkLockTopmost" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                      Style="{StaticResource ToggleSwitch}" Click="ChkLockTopmost_Click" />
+                                        </Grid>
+                                        <Grid Height="80" Margin="22,0">
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Style="{StaticResource SettingTitle}" Text="启动时进入纯净模式" />
+                                                <TextBlock Style="{StaticResource SettingDesc}" Text="每次启动 YeGoPanel 后直接显示无界面元素的时钟画面" />
+                                            </StackPanel>
+                                            <CheckBox x:Name="ChkLockOnStart" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                      Style="{StaticResource ToggleSwitch}" Click="ChkLockOnStart_Click" />
+                                        </Grid>
+                                        <Grid Height="80" Margin="22,0">
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Style="{StaticResource SettingTitle}" Text="防止屏幕休眠" />
+                                                <TextBlock Style="{StaticResource SettingDesc}" Text="时钟显示期间保持显示器与系统唤醒，适合长时间展示" />
+                                            </StackPanel>
+                                            <CheckBox x:Name="ChkPreventSleep" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                      Style="{StaticResource ToggleSwitch}" Click="ChkPreventSleep_Click" />
+                                        </Grid>
+                                        <Grid Height="80" Margin="22,0">
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Style="{StaticResource SettingTitle}" Text="开机自动启动" />
+                                                <TextBlock Style="{StaticResource SettingDesc}" Text="登录 Windows 后自动运行 YeGoPanel（仅当前用户）" />
+                                            </StackPanel>
+                                            <CheckBox x:Name="ChkAutoStart" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                      Style="{StaticResource ToggleSwitch}" Click="ChkAutoStart_Click" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <TextBlock Style="{StaticResource SectionLabel}" Text="显示与窗口" Margin="4,24,0,11" />
+                                <Border Style="{StaticResource SettingsCard}">
+                                    <StackPanel>
+                                        <StackPanel Margin="22,16,22,14">
+                                            <TextBlock Style="{StaticResource SettingTitle}" Text="显示屏幕" />
+                                            <TextBlock Style="{StaticResource SettingDesc}" Text="连接多个显示器时，选择时钟所在的屏幕；拔掉显示器后会自动回到主显示器" />
+                                            <WrapPanel x:Name="MonitorChipsHost" Margin="0,14,0,0" />
+                                        </StackPanel>
+                                        <Border Height="1" Background="#10FFFFFF" Margin="22,0" />
+                                        <Grid Height="88" Margin="22,0">
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Style="{StaticResource SettingTitle}" Text="窗口模式" />
+                                                <TextBlock x:Name="WindowModeDesc" Style="{StaticResource SettingDesc}" Text="当前为全屏显示。窗口模式便于在调试或备课时预览。" />
+                                            </StackPanel>
+                                            <Button x:Name="WindowModeButton"
+                                                    HorizontalAlignment="Right"
+                                                    VerticalAlignment="Center"
+                                                    Style="{StaticResource PillButton}"
+                                                    Height="44"
+                                                    Content="切换为窗口模式"
+                                                    Click="WindowModeButton_Click" />
+                                        </Grid>
+                                        <Border Height="1" Background="#10FFFFFF" Margin="22,0" />
+                                        <Grid Height="88" Margin="22,0">
+                                            <StackPanel VerticalAlignment="Center" Margin="0,0,350,0">
+                                                <TextBlock Style="{StaticResource SettingTitle}" Text="设置与图标缓存" />
+                                                <TextBlock x:Name="DataDirText" Style="{StaticResource SettingDesc}" Text="…" TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                <Button Style="{StaticResource PillButton}" Height="44" Content="打开数据目录" Click="OpenDataFolder_Click" />
+                                                <Button Style="{StaticResource DangerPillButton}" Height="44" Content="恢复默认设置" Margin="10,0,0,0" Click="ResetButton_Click" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <TextBlock Style="{StaticResource SectionLabel}" Text="程序" Margin="4,24,0,11" />
+                                <Border Style="{StaticResource SettingsCard}">
+                                    <Grid Height="88" Margin="22,0">
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Style="{StaticResource SettingTitle}" Text="退出 YeGoPanel" />
+                                            <TextBlock Style="{StaticResource SettingDesc}" Text="关闭时钟和全部桌面组件，退出托盘程序。仅返回桌面请按 Esc。" />
+                                        </StackPanel>
+                                        <Button HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                Style="{StaticResource DangerPillButton}" Height="44" Content="退出程序" Click="ExitApp_Click" />
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- ======================= PAGE: ABOUT ======================= -->
+                            <StackPanel x:Name="PageAbout" Visibility="Collapsed">
+                                <StackPanel Orientation="Horizontal" Margin="4,6,0,24">
+                                    <Image Source="pack://application:,,,/Assets/app.png"
+                                           Width="92" Height="92"
+                                           RenderOptions.BitmapScalingMode="HighQuality"
+                                           VerticalAlignment="Top" />
+                                    <StackPanel Margin="24,4,0,0" MaxWidth="640">
+                                        <TextBlock Text="YeGoPanel"
+                                                   FontFamily="{StaticResource FontDisplay}"
+                                                   FontSize="34"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#F7F9FC" />
+                                        <TextBlock Text="课堂大屏时钟 · 版本 1.0.0"
+                                                   FontSize="16"
+                                                   Foreground="#97A1B8"
+                                                   Margin="0,5,0,0" />
+                                        <TextBlock FontSize="16"
+                                                   Foreground="#8E98AF"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,14,0,0"
+                                                   LineHeight="26"
+                                                   Text="桌面组件可以打开应用、网页和全屏时钟。时钟提供待机、翻页和液态玻璃三种样式，可显示农历、今日进度和快捷入口。进入纯净模式后，工具栏和闲置光标会自动隐藏。" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <TextBlock Style="{StaticResource SectionLabel}" Text="键盘快捷键" />
+                                <Border Style="{StaticResource SettingsCard}" Padding="24,18,20,8">
+                                    <UniformGrid x:Name="KeyListHost" Columns="2" />
+                                </Border>
+
+                                <TextBlock Style="{StaticResource SectionLabel}" Text="数据与字体" Margin="4,24,0,11" />
+                                <Border Style="{StaticResource SettingsCard}" Padding="24,18">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,14">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="130" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="配置文件" FontWeight="Medium" Foreground="#C6CEDF" FontSize="16" />
+                                            <TextBlock x:Name="AboutSettingsPath" Grid.Column="1" FontSize="15" Foreground="#8791A8" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                        </Grid>
+                                        <Grid Margin="0,0,0,14">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="130" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="图标缓存" FontWeight="Medium" Foreground="#C6CEDF" FontSize="16" />
+                                            <TextBlock x:Name="AboutIconsPath" Grid.Column="1" FontSize="15" Foreground="#8791A8" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                        </Grid>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="130" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="界面字体" FontWeight="Medium" Foreground="#C6CEDF" FontSize="16" />
+                                            <TextBlock Grid.Column="1" FontSize="15" Foreground="#8791A8" TextWrapping="Wrap" LineHeight="24"
+                                                       Text="使用 Windows 系统字体 Segoe UI 和微软雅黑。" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                                <TextBlock Text="© 2026 YeGoPanel · 作者  STLN1804、Roygqq"
+                                           FontSize="13.5"
+                                           Foreground="#5C667E"
+                                           Margin="6,18,0,8" />
+                            </StackPanel>
+
+                        </Grid>
+                    </ScrollViewer>
+                </Grid>
+            </Grid>
+        </controls:LiquidGlassPanel>
+
+        <!-- ============================ Shortcut editor overlay ============================ -->
+        <Grid x:Name="EditorLayer"
+              Visibility="Collapsed"
+              Background="#B8070A12"
+              MouseLeftButtonDown="EditorLayer_MouseLeftButtonDown"
+              PreviewKeyDown="EditorLayer_PreviewKeyDown">
+            <controls:LiquidGlassPanel Width="800"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    TintColor="#CC151A28"
+                    BezelWidth="32"
+                    Refraction="0.58"
+                    SheenStrength="1.1"
+                    EnableMouseSheen="False"
+                    ShadowBlur="50"
+                    ShadowDepth="18"
+                    ShadowOpacity="0.5"
+                    BorderBrush="#2CFFFFFF"
+                    BorderThickness="1"
+                    CornerRadius="28"
+                    Padding="40,32,40,34">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Border x:Name="EditorPreviewTile" Width="60" Height="60" CornerRadius="17" Background="#4F8CFF">
+                            <TextBlock x:Name="EditorPreviewMonogram"
+                                       Text="新"
+                                       FontSize="27"
+                                       FontWeight="SemiBold"
+                                       Foreground="#FFFFFF"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="EditorTitle"
+                                       Text="添加快捷入口"
+                                       FontFamily="{StaticResource FontDisplay}"
+                                       FontSize="26"
+                                       FontWeight="SemiBold"
+                                       Foreground="#F7F9FC" />
+                            <TextBlock Text="把常用应用或网页固定到时钟下方的 Dock 栏。"
+                                       FontSize="14.5"
+                                       Foreground="#8791A8"
+                                       Margin="0,5,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="类型" Margin="4,24,0,8" />
+                    <Border HorizontalAlignment="Left"
+                            CornerRadius="24"
+                            Background="#0FFFFFFF"
+                            BorderBrush="#22FFFFFF"
+                            BorderThickness="1"
+                            Padding="5">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="TypeAppRadio"
+                                         Style="{StaticResource SegmentButton}"
+                                         Width="150" Height="42"
+                                         Content="应用程序"
+                                         GroupName="EditorType"
+                                         Checked="TypeRadio_Checked" />
+                            <RadioButton x:Name="TypeWebRadio"
+                                         Style="{StaticResource SegmentButton}"
+                                         Width="150" Height="42"
+                                         Content="网页"
+                                         GroupName="EditorType"
+                                         Margin="4,0,0,0"
+                                         Checked="TypeRadio_Checked" />
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="名称" Margin="4,20,0,8" />
+                    <Grid>
+                        <TextBox x:Name="NameBox"
+                                 Style="{StaticResource YeGoPanelTextBox}"
+                                 Height="56"
+                                 MaxLength="24"
+                                 TextChanged="NameBox_TextChanged" />
+                        <TextBlock x:Name="NamePlaceholder"
+                                   Text="例如：文件资源管理器"
+                                   FontSize="19"
+                                   Foreground="#5E687F"
+                                   Margin="19,0,0,0"
+                                   VerticalAlignment="Center"
+                                   IsHitTestVisible="False" />
+                    </Grid>
+
+                    <TextBlock x:Name="TargetLabel"
+                               Style="{StaticResource FieldLabel}"
+                               Text="程序路径"
+                               Margin="4,20,0,8" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0">
+                            <TextBox x:Name="TargetBox"
+                                     Style="{StaticResource YeGoPanelTextBox}"
+                                     Height="56"
+                                     TextChanged="TargetBox_TextChanged" />
+                            <TextBlock x:Name="TargetPlaceholder"
+                                       Text="点击“浏览”选择程序，或直接输入 notepad.exe"
+                                       FontSize="19"
+                                       Foreground="#5E687F"
+                                       Margin="19,0,40,0"
+                                       VerticalAlignment="Center"
+                                       IsHitTestVisible="False"
+                                       TextTrimming="CharacterEllipsis" />
+                        </Grid>
+                        <Button x:Name="BrowseButton"
+                                Grid.Column="1"
+                                Style="{StaticResource PillButton}"
+                                Height="56"
+                                Padding="22,0"
+                                Content="浏览…"
+                                Margin="10,0,0,0"
+                                Click="BrowseButton_Click" />
+                    </Grid>
+                    <TextBlock x:Name="TargetHint"
+                               FontSize="14"
+                               Foreground="#6C7690"
+                               Margin="4,9,0,0"
+                               TextWrapping="Wrap" />
+
+                    <TextBlock x:Name="EditorError"
+                               FontSize="15.5"
+                               FontWeight="Medium"
+                               Foreground="#FF8E9C"
+                               Margin="4,14,0,0"
+                               TextWrapping="Wrap"
+                               Visibility="Collapsed" />
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+                        <Button Style="{StaticResource PillButton}" Height="48" Content="取消" Click="EditorCancel_Click" />
+                        <Button x:Name="EditorSaveButton"
+                                Style="{StaticResource AccentButton}"
+                                Height="48"
+                                Width="132"
+                                Content="保存"
+                                Margin="12,0,0,0"
+                                Click="EditorSave_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </controls:LiquidGlassPanel>
+        </Grid>
+
+        <!-- ============================ Reset confirmation overlay ============================ -->
+        <Grid x:Name="ConfirmLayer"
+              Visibility="Collapsed"
+              Background="#B8070A12"
+              MouseLeftButtonDown="ConfirmLayer_MouseLeftButtonDown">
+            <controls:LiquidGlassPanel Width="620"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    TintColor="#CC151A28"
+                    BezelWidth="28"
+                    Refraction="0.58"
+                    SheenStrength="1.1"
+                    EnableMouseSheen="False"
+                    ShadowBlur="50"
+                    ShadowDepth="18"
+                    ShadowOpacity="0.5"
+                    BorderBrush="#2CFFFFFF"
+                    BorderThickness="1"
+                    CornerRadius="26"
+                    Padding="36,32,36,32">
+                <StackPanel>
+                    <TextBlock Text="恢复默认设置？"
+                               FontFamily="{StaticResource FontDisplay}"
+                               FontSize="26"
+                               FontWeight="SemiBold"
+                               Foreground="#F7F9FC" />
+                    <TextBlock FontSize="16"
+                               Foreground="#98A2B9"
+                               TextWrapping="Wrap"
+                               LineHeight="25"
+                               Margin="0,12,0,0"
+                               Text="主题、时钟样式、时间显示、系统选项、桌面组件和快捷入口都会恢复为初始状态。自定义组件及入口将被移除，此操作无法撤销。" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,26,0,0">
+                        <Button Style="{StaticResource PillButton}" Content="取消" Height="46" Click="ConfirmCancel_Click" />
+                        <Button Style="{StaticResource DangerPillButton}" Content="恢复默认" Height="46" Margin="12,0,0,0" Click="ConfirmReset_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </controls:LiquidGlassPanel>
+        </Grid>
+
+        <!-- ============================ Inline toast ============================ -->
+        <Border x:Name="InlineToast"
+                VerticalAlignment="Bottom"
+                HorizontalAlignment="Center"
+                Margin="0,0,0,30"
+                Background="#F0171B27"
+                BorderBrush="#30FFFFFF"
+                BorderThickness="1"
+                CornerRadius="23"
+                Padding="18,10,22,11"
+                Opacity="0"
+                IsHitTestVisible="False">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock x:Name="InlineToastIcon"
+                           Text="&#xE783;"
+                           FontFamily="{StaticResource FontIcons}"
+                           FontSize="17"
+                           Foreground="#FF9AA6"
+                           VerticalAlignment="Center" />
+                <TextBlock x:Name="InlineToastText"
+                           Text=""
+                           FontSize="17"
+                           FontWeight="Medium"
+                           Foreground="#F4F6FB"
+                           Margin="10,0,0,0"
+                           VerticalAlignment="Center" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

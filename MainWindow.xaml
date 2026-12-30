@@ -1,0 +1,247 @@
+<Window x:Class="YeGoPanel.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:YeGoPanel.Controls"
+        xmlns:views="clr-namespace:YeGoPanel.Views"
+        Title="YeGoPanel"
+        Width="1280" Height="720"
+        FontFamily="{StaticResource FontUI}"
+        WindowStyle="None" ResizeMode="NoResize"
+        WindowStartupLocation="Manual"
+        Background="#05070D"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="Grayscale"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        PreviewMouseMove="Window_PreviewMouseMove"
+        Loaded="Window_Loaded"
+        Closing="Window_Closing"
+        Closed="Window_Closed">
+    <Window.Resources>
+        <Style x:Key="TrafficLightButton" TargetType="Button">
+            <Setter Property="Width" Value="20" />
+            <Setter Property="Height" Value="20" />
+            <Setter Property="Margin" Value="0,0,9,0" />
+            <Setter Property="Foreground" Value="#7A101828" />
+            <Setter Property="FontFamily" Value="{StaticResource FontIcons}" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Width="{TemplateBinding Width}" Height="{TemplateBinding Height}"
+                                CornerRadius="10" Background="{TemplateBinding Background}"
+                                BorderBrush="#24FFFFFF" BorderThickness="0.8">
+                            <TextBlock x:Name="Glyph" Text="{TemplateBinding Content}" FontFamily="{TemplateBinding FontFamily}"
+                                       FontSize="{TemplateBinding FontSize}" FontWeight="Bold"
+                                       Foreground="{TemplateBinding Foreground}" Opacity="0"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-1,0,0" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#66FFFFFF" />
+                                <Setter TargetName="Glyph" Property="Opacity" Value="1" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid x:Name="RootGrid"
+          Background="#05070D"
+          ClipToBounds="True"
+          MouseLeftButtonDown="RootGrid_MouseLeftButtonDown">
+        <!-- Ambient backdrop spans the entire window, outside the 16:9 artboard -->
+        <controls:AuroraBackdrop x:Name="Backdrop" />
+
+        <!-- 1920x1080 design artboard, uniformly scaled to any screen aspect ratio -->
+        <Viewbox x:Name="ArtboardViewbox" Stretch="Uniform">
+            <Grid x:Name="Artboard" Width="1920" Height="1080" Background="Transparent">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Clock stage -->
+                <Grid x:Name="ClockStage" Grid.Row="0">
+                    <views:StandbyClockView x:Name="StandbyView" />
+                    <views:FlipClockView x:Name="FlipView" Visibility="Collapsed" />
+                    <views:LiquidGlassClockView x:Name="LiquidView" Visibility="Collapsed" />
+                </Grid>
+
+                <!-- Shortcut dock -->
+                <views:ShortcutDock x:Name="Dock"
+                                    Grid.Row="1"
+                                    Margin="0,0,0,28"
+                                    HorizontalAlignment="Center" />
+
+                <!-- Top bar (hidden in pure mode) -->
+                <Grid x:Name="TopBar"
+                      VerticalAlignment="Top"
+                      Margin="42,28,42,0"
+                      Height="58"
+                      Panel.ZIndex="5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <StackPanel x:Name="TrafficLights" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,18,0">
+                            <Button Style="{StaticResource TrafficLightButton}" Background="#FF5F57" Content="&#xE711;" FontSize="10"
+                                    ToolTip="关闭时钟（返回桌面）" Click="TrafficRed_Click" />
+                            <Button Style="{StaticResource TrafficLightButton}" Background="#FEBC2E" Content="&#xE621;"
+                                    ToolTip="最小化到任务栏" Click="TrafficYellow_Click" />
+                            <Button Style="{StaticResource TrafficLightButton}" Background="#28C840" Content="&#xE740;" FontSize="10" Margin="0"
+                                    ToolTip="窗口 / 全屏" Click="TrafficGreen_Click" />
+                        </StackPanel>
+                        <controls:LiquidGlassPanel x:Name="BrandPill"
+                            CornerRadius="29"
+                            TintColor="#16FFFFFF"
+                            BezelWidth="24"
+                            Refraction="0.62"
+                            Dispersion="0.15"
+                            SheenStrength="1.1"
+                            EnableMouseSheen="True"
+                            Padding="10,9,20,9"
+                            Height="58"
+                            VerticalAlignment="Center"
+                            MouseLeftButtonDown="BrandPill_MouseLeftButtonDown">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Image Source="pack://application:,,,/Assets/app.png"
+                                   Width="38" Height="38"
+                                   RenderOptions.BitmapScalingMode="HighQuality" />
+                            <TextBlock Text="YeGoPanel"
+                                       FontFamily="{StaticResource FontDisplay}"
+                                       FontSize="22"
+                                       FontWeight="SemiBold"
+                                       Foreground="#F5F7FB"
+                                       Margin="9,0,0,0"
+                                       VerticalAlignment="Center" />
+                            <Border Width="1" Height="14" Background="#2EFFFFFF" Margin="10,0,10,0" VerticalAlignment="Center" />
+                            <TextBlock Text="课堂大屏时钟"
+                                       FontSize="13"
+                                       Foreground="#AEB7CB"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+                    </controls:LiquidGlassPanel>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource GlassCircleButton}"
+                                Content="&#xE790;"
+                                ToolTip="切换主题 (T)"
+                                Click="ThemeButton_Click" />
+                        <controls:LiquidGlassPanel CornerRadius="29"
+                                TintColor="#18FFFFFF"
+                                BezelWidth="20"
+                                Refraction="0.58"
+                                SheenStrength="1.05"
+                                EnableMouseSheen="False"
+                                Padding="5"
+                                Margin="12,0,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton x:Name="ModeStandbyRadio"
+                                             Style="{StaticResource SegmentRadio}"
+                                             Content="待机"
+                                             GroupName="TopMode"
+                                             Checked="ModeRadio_Checked" />
+                                <RadioButton x:Name="ModeFlipRadio"
+                                             Style="{StaticResource SegmentRadio}"
+                                             Content="翻页"
+                                             GroupName="TopMode"
+                                             Margin="2,0,0,0"
+                                             Checked="ModeRadio_Checked" />
+                                <RadioButton x:Name="ModeLiquidRadio"
+                                             Style="{StaticResource SegmentRadio}"
+                                             Content="液态"
+                                             GroupName="TopMode"
+                                             Margin="2,0,0,0"
+                                             Checked="ModeRadio_Checked" />
+                            </StackPanel>
+                        </controls:LiquidGlassPanel>
+                        <Button x:Name="FullscreenButton"
+                                Style="{StaticResource GlassCircleButton}"
+                                Content="&#xE740;"
+                                ToolTip="窗口 / 全屏 (F11)"
+                                Click="FullscreenButton_Click"
+                                Margin="12,0,0,0" />
+                        <Button Style="{StaticResource GlassCircleButton}"
+                                Content="&#xE713;"
+                                ToolTip="设置 (S)"
+                                Click="SettingsButton_Click"
+                                Margin="12,0,0,0" />
+                        <Button x:Name="LockButton"
+                                Style="{StaticResource GlassCircleButton}"
+                                Content="&#xE72E;"
+                                ToolTip="纯净模式 (L)"
+                                Click="LockButton_Click"
+                                Margin="12,0,0,0" />
+                    </StackPanel>
+                </Grid>
+
+                <!-- Toast / lock hint -->
+                <controls:LiquidGlassPanel x:Name="Toast"
+                        VerticalAlignment="Top"
+                        HorizontalAlignment="Center"
+                        Margin="0,34,0,0"
+                        Panel.ZIndex="10"
+                        TintColor="#D0161B2A"
+                        BezelWidth="20"
+                        Refraction="0.55"
+                        EnableMouseSheen="False"
+                        BorderBrush="#30FFFFFF"
+                        BorderThickness="1"
+                        CornerRadius="25"
+                        Padding="20,11,24,12"
+                        Opacity="0"
+                        IsHitTestVisible="False">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock x:Name="ToastIcon"
+                                   Text="&#xE946;"
+                                   FontFamily="{StaticResource FontIcons}"
+                                   FontSize="18"
+                                   Foreground="{DynamicResource AccentBrush}"
+                                   VerticalAlignment="Center" />
+                        <TextBlock x:Name="ToastText"
+                                   Text=""
+                                   FontFamily="{StaticResource FontUI}"
+                                   FontSize="19"
+                                   FontWeight="Medium"
+                                   Foreground="#F4F6FB"
+                                   Margin="9,0,0,0"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </controls:LiquidGlassPanel>
+
+            </Grid>
+        </Viewbox>
+
+        <!-- Hairline frame aligned to actual window edge in windowed mode -->
+        <Border x:Name="WindowedFrame"
+                BorderBrush="#32FFFFFF"
+                BorderThickness="1.2"
+                CornerRadius="0"
+                Visibility="Collapsed"
+                IsHitTestVisible="False"
+                Panel.ZIndex="20" />
+
+        <!-- Settings overlay (scaled independently from the clock artboard) -->
+        <Grid x:Name="SettingsLayer"
+              Visibility="Collapsed"
+              ContextMenu="{x:Null}"
+              Background="#96070A12">
+            <Viewbox x:Name="SettingsScaler"
+                     Stretch="Uniform"
+                     Margin="44,30"
+                     RenderTransformOrigin="0.5,0.5">
+                <Viewbox.RenderTransform>
+                    <ScaleTransform x:Name="SettingsScale" ScaleX="1" ScaleY="1" />
+                </Viewbox.RenderTransform>
+            </Viewbox>
+        </Grid>
+    </Grid>
+</Window>
